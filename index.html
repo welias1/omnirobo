@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniRobo Steuerung</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Kopfbereich mit Projektname, Verbindungsstatus und BLE-Button -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">OR</div>
+        <div>
+          <p class="eyebrow">KOP Projekt</p>
+          <h1>OmniRobo Steuerung</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="connectionBadge" class="connection-badge disconnected">
+          <span class="status-dot"></span>
+          <span id="connectionText">Nicht verbunden</span>
+        </div>
+
+        <button id="connectBtn" type="button" class="primary-btn">Verbinden</button>
+      </div>
+    </header>
+
+    <!-- Joystick fuer die Fahrbewegung und Buttons fuer Drehung -->
+    <section class="panel joystick-panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Fahrwerk</p>
+          <h2>Fahren</h2>
+        </div>
+      </div>
+
+      <div class="joystick-wrap">
+        <div class="joystick-stage">
+          <span class="axis-label axis-label-top">Vorne</span>
+          <span class="axis-label axis-label-right">Rechts</span>
+          <span class="axis-label axis-label-bottom">Hinten</span>
+          <span class="axis-label axis-label-left">Links</span>
+
+          <div id="joystickBase" class="joystick-base" aria-label="Joystick">
+            <div class="joystick-ring"></div>
+            <div class="joystick-cross joystick-cross-h"></div>
+            <div class="joystick-cross joystick-cross-v"></div>
+            <div id="joystickStick" class="joystick-stick"></div>
+          </div>
+        </div>
+
+        <div class="joystick-readout">
+          <div class="metric-card">
+            <span class="metric-label">vx</span>
+            <strong id="vxLabel">0.00</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">vy</span>
+            <strong id="vyLabel">0.00</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">w</span>
+            <strong id="omegaLabel">0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="rotation-row">
+        <button type="button" class="command-btn small-btn rotate-btn" data-rotate="-1">
+          <span class="btn-icon">&#8634;</span>
+          <span>Drehen links</span>
+        </button>
+        <button type="button" class="command-btn small-btn rotate-btn" data-rotate="1">
+          <span class="btn-icon">&#8635;</span>
+          <span>Drehen rechts</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Werkzeugachsen: Spindel hoch/runter und Greifer auf/zu -->
+    <section class="panel axes-panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Werkzeug</p>
+          <h2>Spindel / Greifer</h2>
+        </div>
+      </div>
+
+      <div class="axes-grid">
+        <button type="button" class="command-btn aux-btn" data-aux="Z_UP">
+          <span class="btn-icon">&#8593;</span>
+          <span>Spindel hoch</span>
+        </button>
+        <button type="button" class="command-btn aux-btn" data-aux="Z_DOWN">
+          <span class="btn-icon">&#8595;</span>
+          <span>Spindel runter</span>
+        </button>
+        <button type="button" class="command-btn aux-btn" data-aux="GRIP_OPEN">
+          <span class="btn-icon">[ ]</span>
+          <span>Greifer auf</span>
+        </button>
+        <button type="button" class="command-btn aux-btn" data-aux="GRIP_CLOSE">
+          <span class="btn-icon">][</span>
+          <span>Greifer zu</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Sicherheitsbereich mit STOP, Statuswerten und Protokoll -->
+    <section class="panel safety-panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">System</p>
+          <h2>Status</h2>
+        </div>
+      </div>
+
+      <button id="emergencyBtn" type="button" class="emergency-btn">STOP</button>
+
+      <div class="status-box">
+        <div class="status-row">
+          <span>Fahrt</span>
+          <strong id="driveStateLabel">Stillstand</strong>
+        </div>
+        <div class="status-row">
+          <span>Werkzeug</span>
+          <strong id="auxStateLabel">Bereit</strong>
+        </div>
+        <div class="status-row">
+          <span>BLE</span>
+          <strong id="bleStateLabel">Getrennt</strong>
+        </div>
+      </div>
+
+      <div class="log-panel">
+        <div class="log-header">
+          <span>Systemmeldungen</span>
+        </div>
+        <div id="log" class="log-area" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
